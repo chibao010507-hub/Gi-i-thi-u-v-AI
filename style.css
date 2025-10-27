@@ -1,0 +1,298 @@
+/*
+====================================
+  AI ĐỈNH CAO - CSS "WOW EFFECT"
+  Tệp: style.css
+====================================
+*/
+
+/* ------------------ 0. RESET VÀ PHÔNG CHỮ ------------------ */
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #0d1a26; /* Nền tối (Cyberpunk/Tech) */
+    color: #f4f4f9; /* Chữ sáng */
+    line-height: 1.7;
+}
+
+/* ------------------ 1. KEYFRAMES VÀ HIỆU ỨNG CHUNG ------------------ */
+
+/* Keyframes cho hiệu ứng xuất hiện (Fade In Up) */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 40px, 0); 
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+/* Keyframes cho hiệu ứng Neon Glow */
+@keyframes neonPulse {
+    from {
+        box-shadow: 0 0 5px #00f0ff, 0 0 10px #00f0ff;
+    }
+    to {
+        box-shadow: 0 0 15px #00f0ff, 0 0 30px #00f0ff, 0 0 40px #00f0ff;
+    }
+}
+
+/* ------------------ 2. HIỆU ỨNG XUẤT HIỆN SECTION ------------------ */
+
+section {
+    opacity: 0; 
+    animation: fadeInUp 1s cubic-bezier(0.215, 0.610, 0.355, 1) forwards; 
+}
+
+#gioi-thieu { animation-delay: 0.5s; }
+#ung-dung { animation-delay: 0.8s; }
+#pioneer { animation-delay: 1.1s; }
+#video-demo { animation-delay: 1.4s; }
+
+/* ------------------ 3. HEADER (NEON & PARALLAX) ------------------ */
+
+.parallax-bg {
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; 
+}
+
+.hero {
+    /* Lớp phủ màu tối hơn, pha chút tím/xanh (Cyber) */
+    background: linear-gradient(135deg, rgba(16, 30, 43, 0.9) 0%, rgba(30, 4, 60, 0.9) 100%); 
+    color: white;
+    padding: 150px 0; 
+    text-align: center;
+    clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.5);
+}
+
+.hero-content h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 4em;
+    margin-bottom: 15px;
+    letter-spacing: 5px;
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.7); /* Hiệu ứng neon nhẹ */
+}
+
+/* Hiệu ứng NEON cho chữ chính */
+.neon-glow-text {
+    color: #00f0ff; /* Màu xanh neon */
+    font-family: 'Share Tech Mono', monospace; /* Font công nghệ */
+    text-shadow: 0 0 5px #00f0ff, 0 0 10px #00f0ff, 0 0 20px #0000ff;
+}
+
+/* ------------------ 4. NAVIGATION BAR (HIỆU ỨNG GẠCH CHÂN) ------------------ */
+.navbar a {
+    color: #a0a0a0; /* Màu chữ xám nhẹ */
+    text-decoration: none;
+    margin: 0 20px;
+    font-weight: bold;
+    position: relative; 
+    transition: color 0.3s ease-in-out;
+}
+
+.navbar a:hover {
+    color: #00f0ff; /* Chuyển sang neon khi hover */
+}
+
+.navbar a::after {
+    content: '';
+    position: absolute;
+    width: 0; 
+    height: 3px;
+    display: block;
+    margin-top: 5px;
+    left: 50%;
+    background: #00f0ff; /* Màu neon */
+    transition: width 0.3s ease-out, left 0.3s ease-out; 
+}
+
+.navbar a:hover::after {
+    width: 100%; 
+    left: 0; 
+}
+
+/* ------------------ 5. NÚT CTA (HIỆU ỨNG NẢY) ------------------ */
+.cta-button {
+    background-color: #00f0ff; /* Màu neon */
+    color: #0d1a26;
+    border: none;
+    padding: 15px 35px;
+    font-size: 1.2em;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 30px;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.3s, box-shadow 0.3s;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.cta-button:hover {
+    background-color: #00cccc;
+    transform: translateY(-5px); 
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.8);
+}
+
+.cta-button:active {
+    transform: scale(0.95); 
+}
+
+
+/* ------------------ 6. CÁC PHẦN NỘI DUNG CHUNG ------------------ */
+
+.container {
+    max-width: 1200px; /* Tăng chiều rộng container */
+    margin: 60px auto;
+    padding: 0 30px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5em;
+    color: #00f0ff; /* Màu neon */
+    margin-bottom: 50px;
+    text-shadow: 0 0 5px rgba(0, 240, 255, 0.5);
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background-color: #ff007b; /* Màu hồng neon tương phản */
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+/* ------------------ 7. FLIP CARD 3D (HIỆU ỨNG WOW NHẤT) ------------------ */
+
+.card-grid {
+    display: flex;
+    gap: 30px;
+    perspective: 1000px; /* Tạo không gian 3D cho hiệu ứng lật */
+}
+
+.flip-card {
+    background-color: transparent;
+    width: 100%;
+    height: 250px;
+    flex: 1;
+    border: 1px solid #00f0ff; /* Viền mỏng neon */
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s;
+    transform-style: preserve-3d; /* Cho phép con xoay 3D */
+}
+
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden; /* Ẩn mặt sau khi nhìn từ mặt trước */
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.flip-card-front {
+    background-color: rgba(30, 4, 60, 0.8); /* Nền tối nhẹ */
+    color: white;
+}
+
+.flip-card-back {
+    background-color: #00f0ff; /* Nền neon khi lật */
+    color: #0d1a26;
+    transform: rotateY(180deg);
+    text-align: left;
+}
+
+.flip-card-back p {
+    font-size: 0.95em;
+    margin-bottom: 15px;
+}
+
+.flip-card-front h3 {
+    margin-top: 10px;
+    color: #00f0ff;
+    text-transform: uppercase;
+}
+
+/* Thẻ Highlight (Deep Learning) - Neon Pulse */
+.card-highlight {
+    border-color: #ff007b; /* Màu viền hồng neon */
+    box-shadow: 0 0 20px rgba(255, 0, 123, 0.4); 
+    animation: neonPulse 2s infinite alternate;
+}
+
+.card-highlight .flip-card-front {
+     background-color: rgba(40, 5, 80, 0.9);
+}
+
+.tech-tag {
+    font-family: 'Share Tech Mono', monospace;
+    background: #0d1a26;
+    color: #00f0ff;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.8em;
+    align-self: flex-end;
+}
+
+
+/* ------------------ 8. ICONS VÀ CÁC SECTION KHÁC ------------------ */
+
+.icon-large {
+    font-size: 3em;
+    color: #00f0ff;
+}
+
+.application-section li {
+    background: rgba(255, 255, 255, 0.05); /* Thẻ mờ trên nền tối */
+    border-left: 5px solid #ff007b;
+    color: white;
+}
+
+.pioneer-section {
+    background: rgba(255, 255, 255, 0.03); /* Nền section hơi xám */
+    padding: 60px 20px;
+    border-radius: 10px;
+}
+
+.pioneer-card {
+    background-color: #1a2935;
+    color: white;
+}
+
+/* ------------------ 9. FOOTER ------------------ */
+
+footer {
+    background-color: #070e17;
+    color: #a0a0a0;
+    padding: 30px 0;
+    margin-top: 50px;
+}
+
+.social-links a {
+    color: #a0a0a0;
+    transition: color 0.3s;
+}
+
+.social-links a:hover {
+    color: #00f0ff; /* Màu neon khi hover */
+}
